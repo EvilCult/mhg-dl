@@ -3,6 +3,9 @@ import random
 import sys
 import time
 
+from rich.console import Console
+from rich.table import Table
+
 from mhg_dl.config import CHAPTER_URL
 from mhg_dl.logger import log
 from mhg_dl.manga_downloader import download_chapter, download_image
@@ -68,10 +71,24 @@ def search_command(args) -> None:
         log.info("No results found.")
         return
 
+    table: Table = Table(title="Search Results", show_lines=True)
+    table.add_column("ID", justify="center", style="blue")
+    table.add_column("Title", justify="left", style="blue")
+    table.add_column("Author", justify="center", style="blue")
+    table.add_column("Year", justify="center", style="blue")
+    table.add_column("Stat", justify="right", style="blue")
+
     for manga in results:
-        log.info(
-            f"[{manga.cid}] | {manga.title} ({manga.year}) - {manga.stat} - {manga.author}"
-        )
+        table.add_row(manga.cid, manga.title, manga.author, manga.year, manga.author)
+
+    console: Console = Console()
+    console.clear()
+    console.print(table)
+
+    # log.info(
+    #     f"[{manga.cid}] | {manga.title} ({manga.year}) - {manga.stat} - {manga.author}"
+    # )
+    #
 
 
 def info_command(args) -> None:
@@ -91,4 +108,3 @@ def info_command(args) -> None:
         log.info(f"- {chap_type} : [{len(chapters)}]")
         for chap_title in list(reversed(chapters.keys()))[:15]:
             log.info(f"  -- {chap_title}")
-
