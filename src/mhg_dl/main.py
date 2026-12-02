@@ -79,7 +79,7 @@ def search_command(args) -> None:
     table.add_column("Stat", justify="right", style="blue")
 
     for manga in results:
-        table.add_row(manga.cid, manga.title, manga.author, manga.year, manga.author)
+        table.add_row(manga.cid, manga.title, manga.author, manga.year, manga.stat)
 
     console: Console = Console()
     console.clear()

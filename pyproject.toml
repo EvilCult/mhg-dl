@@ -36,7 +36,11 @@ Homepage = "https://github.com/evilcult/mhg-dl"
 Source = "https://github.com/evilcult/mhg-dl"
 Issues = "https://github.com/evilcult/mhg-dl/issues"
 
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
-extraPaths = ["."]
+extraPaths = ["src"]

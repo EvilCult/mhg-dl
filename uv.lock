@@ -162,7 +162,7 @@ wheels = [
 [[package]]
 name = "mhg-dl"
 version = "0.8.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "bs4" },
     { name = "lzstring" },
