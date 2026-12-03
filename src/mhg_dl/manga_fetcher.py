@@ -19,7 +19,7 @@ def manga_fetch(
     try:
         resp = requests.get(url, headers=FAKE_HEADERS)
         resp.raise_for_status()
-    except Exception:
+    except Exception:  # noqa: BLE001
         log.error("The comic id is wrong or the comic does not exist.")
         return MangaInfo(cid=cid, title="")
 
@@ -48,8 +48,8 @@ def fetch_base_info(cid: str, soup: BeautifulSoup) -> MangaInfo:
 
     manga = MangaInfo(
         cid=cid,
-        title=title_elem.text.strip() if title_elem else None,
-        cover="https:" + cover_elem["src"] if cover_elem else None,
+        title=title_elem.text.strip() if title_elem else "unknown",
+        cover=f"https:{cover_elem.get('src', '')}" if cover_elem else "unknown",
         author=author_elem.text.strip() if author_elem else None,
         year=year_elem.text.strip() if year_elem else None,
         stat=(
@@ -61,14 +61,14 @@ def fetch_base_info(cid: str, soup: BeautifulSoup) -> MangaInfo:
     return manga
 
 
-def fetch_chapter_list(soup) -> dict[str, dict[str, str]]:
+def fetch_chapter_list(soup) -> dict[str, dict[str, str | list[str]]]:
     chapter_groups: dict[str, dict[str, str]] = {}
 
     if soup.find("div", class_="warning-bar") is not None:
         crypto_key = soup.select("input#__VIEWSTATE")[0].get("value")
         decoder = lzstring.LZString()
         chapter_string = decoder.decompressFromBase64(crypto_key)
-        soup = BeautifulSoup(chapter_string, "html.parser")
+        soup = BeautifulSoup(chapter_string or "", "html.parser")
 
     type_list = [span.get_text(strip=True) for span in soup.select("h4 > span")]
 

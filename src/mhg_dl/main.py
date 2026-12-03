@@ -1,10 +1,14 @@
+import itertools
 import os
 import random
 import sys
 import time
 
-from rich.console import Console
+from rich import box
+from rich.console import Console, Group
+from rich.panel import Panel
 from rich.table import Table
+from rich.text import Text
 
 from mhg_dl.config import CHAPTER_URL
 from mhg_dl.logger import log
@@ -82,7 +86,6 @@ def search_command(args) -> None:
         table.add_row(manga.cid, manga.title, manga.author, manga.year, manga.stat)
 
     console: Console = Console()
-    console.clear()
     console.print(table)
 
     # log.info(
@@ -97,14 +100,80 @@ def info_command(args) -> None:
     if manga.title is None:
         log.error("Comic not found.")
         return
-    log.info(f"ID     : {manga.cid}")
-    log.info(f"Title  : {manga.title}")
-    log.info(f"Author : {manga.author}")
-    log.info(f"Year   : {manga.year}")
-    log.info(f"Status : {manga.stat}")
-    log.info(f"Cover  : {manga.cover}")
-    log.info("Chapters: (latest 15 chapters)")
+
+    BLOCK_WHITH = 75
+    items: list = []
+
+    info_table: Table = Table(width=BLOCK_WHITH, show_header=False, show_lines=True)
+    info_table.add_column("key", style="cyan", no_wrap=True)
+    info_table.add_column("val", style="white")
+
+    info_table.add_row("ID", str(manga.cid))
+    info_table.add_row("Title", manga.title)
+    info_table.add_row("Author", manga.author)
+    info_table.add_row("Year", str(manga.year))
+    info_table.add_row("Status", manga.stat)
+    info_table.add_row("Cover", manga.cover)
+
+    items.append(info_table)
+
+    items.append(
+        Panel(
+            Text("Latest Release", justify="center", style="red"),
+            width=BLOCK_WHITH,
+            box=box.MINIMAL,
+        )
+    )
+
     for chap_type, chapters in manga.chapters.items():
-        log.info(f"- {chap_type} : [{len(chapters)}]")
-        for chap_title in list(reversed(chapters.keys()))[:15]:
-            log.info(f"  -- {chap_title}")
+        items.append(
+            Panel(
+                Text(f"{chap_type} - [Total:{len(chapters)}]", justify="center"),
+                width=BLOCK_WHITH,
+                box=box.SQUARE,
+            )
+        )
+        table: Table = Table(
+            box=box.SQUARE, width=BLOCK_WHITH, show_header=False, show_lines=True
+        )
+        for _ in range(5):
+            table.add_column(justify="center")
+        tmp_list = list(reversed(chapters.keys()))[:25]
+        for batch in itertools.batched(tmp_list, 5):
+            table.add_row(*batch)
+
+        items.append(table)
+
+    if "单行本" in manga.chapters:
+        chap_type = "单行本"
+    elif "单话":
+        chap_type = "单话"
+    else:
+        chap_type = manga.chapters.keys()[0]
+
+    shell_cmd = f"nohup mhg-dl get {manga.cid} -t {chap_type} -v -f cbz >mhg.log 2>&1 &"
+
+    items.append(
+        Panel(
+            Text(
+                f"Run the following command to download this comic in the background:\n{shell_cmd}",
+                style="italic dim grey50",
+            ),
+            box=box.MINIMAL,
+            width=BLOCK_WHITH,
+        )
+    )
+
+    console: Console = Console()
+    console.print(Group(*items))
+    # log.info(f"ID     : {manga.cid}")
+    # log.info(f"Title  : {manga.title}")
+    # log.info(f"Author : {manga.author}")
+    # log.info(f"Year   : {manga.year}")
+    # log.info(f"Status : {manga.stat}")
+    # log.info(f"Cover  : {manga.cover}")
+    # log.info("Chapters: (latest 15 chapters)")
+    # for chap_type, chapters in manga.chapters.items():
+    #     log.info(f"- {chap_type} : [{len(chapters)}]")
+    #     for chap_title in list(reversed(chapters.keys()))[:15]:
+    #         log.info(f"  -- {chap_title}")
