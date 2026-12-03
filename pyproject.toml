@@ -29,7 +29,7 @@ dependencies = [
 dev = ["pytest>=9.0.1"]
 
 [project.scripts]
-dev = "mhg_dl.cli:main"
+mhg-dl = "mhg_dl.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/evilcult/mhg-dl"
