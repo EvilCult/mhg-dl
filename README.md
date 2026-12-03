@@ -3,30 +3,31 @@
 [![PyPI Version](https://img.shields.io/pypi/v/mhg-dl.svg)](https://pypi.org/project/mhg-dl/)
 ![Downloads](https://static.pepy.tech/badge/mhg-dl?x=42)
 
-
 ![Platform](https://img.shields.io/badge/platform-CLI-lightgrey)
 ![uv](https://img.shields.io/badge/built%20with-uv-5f43e9)
 ![ruff](https://img.shields.io/badge/lint-ruff-red)
 [![License](https://img.shields.io/github/license/evilcult/mhg-dl.svg)](LICENSE)
 
-
 [![GitHub stars](https://img.shields.io/github/stars/evilcult/mhg-dl.svg?style=social&label=Stars)](https://github.com/evilcult/mhg-dl/stargazers)
 
-
-**mhg-dl**：又一个 [manhuagui](https://www.manhuagui.com/) 的简易漫画抓取与下载工具  
+**mhg-dl**：又一个 [manhuagui](https://www.manhuagui.com/) 的简易漫画抓取与下载工具
 
 提供漫画搜索、抓取、解析和下载功能。支持指定分类下载, 及跳过指定章节下载。
 
+---
 
+[![mhg-dl](./imgs/preview_a.png)](https://github.com/EvilCult/mhg-dl)
+
+[![mhg-dl](./imgs/preview_b.png)](https://github.com/EvilCult/mhg-dl)
 
 ---
 
 ## 功能概览
 
 - 搜索漫画
-- 抓取漫画基本信息：标题、封面、作者  
-- 解析漫画章节列表并支持过滤（全部 / 指定类型 / 跳过章节）  
-- 下载漫画（封面 + 章节划分内容）并按本地目录保存  
+- 抓取漫画基本信息：标题、封面、作者
+- 解析漫画章节列表并支持过滤（全部 / 指定类型 / 跳过章节）
+- 下载漫画（封面 + 章节划分内容）并按本地目录保存
 
 ---
 
@@ -47,6 +48,7 @@
 ---
 
 ## 安装
+
 ```bash
 pip install mhg-dl
 # or
@@ -54,6 +56,7 @@ uv tool install mhg-dl
 ```
 
 ## 更新
+
 ```bash
 pip install --upgrade mhg-dl
 # or
@@ -61,6 +64,7 @@ uv tool upgrade mhg-dl
 ```
 
 ## 使用
+
 ```bash
 # 帮助
 mhg-dl -h
@@ -94,6 +98,7 @@ mhg-dl get 494 -t 单行本 -v
 ```
 
 ---
+
 ## 构建
 
 ```bash
